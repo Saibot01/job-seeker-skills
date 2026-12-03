@@ -1,10 +1,12 @@
+**Español** · [English](README.en.md)
+
 # Job Seeker Skills para Claude Code
 
 Dos skills de [Claude Code](https://claude.com/claude-code) para buscar trabajo con método: una deja tu **CV y tu LinkedIn** al día con datos verificados, y la otra maneja tus **postulaciones por correo** de punta a punta, desde evaluar la oferta y redactar el correo hasta el seguimiento, la entrevista y las métricas.
 
 Se adaptan a tu perfil: el agente te entrevista, aprende qué buscas y qué no se puede decir, y guarda todo en tu carpeta. Nada sale de tu computadora sin tu OK.
 
-> Las skills trabajan en español y redactan correos en español, inglés, portugués o el idioma que configures.
+> Las skills trabajan en español, conversan contigo en tu idioma y redactan correos en español, inglés, portugués o el idioma que configures. Si no hablas español, lee el [README en inglés](README.en.md): explica qué partes quedan en español.
 
 ## Qué incluye
 

@@ -69,19 +69,39 @@ Después, abre Claude Code en la carpeta donde quieras guardar tu búsqueda. Las
 2. **Escribe `/cv-linkedin`.** El agente lee todo, te muestra un diagnóstico y te hace preguntas en rondas cortas. Aprueba cada decisión antes de seguir: base de hechos, contenido del CV, diseño, PDF para personas, PDF para ATS y cambios de LinkedIn. Puedes cortar cuando quieras: al volver, retoma desde `datos/perfil/datos-y-decisiones.md`.
 3. **Escribe `/postulaciones`.** La primera vez te guía por la configuración: tus datos de remitente y firma, qué CV adjuntar en cada idioma, tu pretensión salarial, qué buscas, qué no se puede decir y tus textos de presentación. Apruebas cada parte.
 4. **Configura Gmail** si quieres que los correos queden en Borradores con el CV adjunto ([cómo](#configurar-gmail)). Antes del primer envío real, el agente te manda una prueba a tu propia casilla.
+5. **Carga lo que tengas para postular:** capturas de ofertas, enlaces o una lista de correos de empresas ([dónde y cómo](#cargar-ofertas-y-listas-de-empresas)). Si no tienes nada, pídele que busque ofertas.
 
 ### Uso diario
 
 Abre Claude Code en tu carpeta y escribe `/postulaciones`. El agente revisa Gmail y te dice qué hay: respuestas nuevas, entrevistas por preparar, seguimientos vencidos, borradores sin enviar y cuántos envíos te quedan hoy. Después puedes pedirle, por ejemplo:
 
-- "Dejé 3 capturas de ofertas en `entrada/ofertas`, evalúalas."
+- "Dejé 3 capturas de ofertas, evalúalas."
 - "Busca ofertas de la última semana."
-- "Tengo esta lista de correos de empresas de software, armemos un lote."
+- "Dejé una lista de correos de empresas de software, armemos un lote."
 - "Me respondió Acme, ¿qué etapa le pongo?"
 - "El jueves tengo entrevista técnica con P-0012, prepárame."
 - "¿Cuánto me queda neto si la oferta paga 3.500 brutos?"
 
 Para ver las métricas sin abrir Claude Code, haz doble clic en `actualizar-dashboard.bat` (Windows) o ejecuta `sh actualizar-dashboard.sh` (macOS y Linux).
+
+## Cargar ofertas y listas de empresas
+
+Al agente de postulaciones se le puede dar trabajo de cuatro maneras. No hace falta ningún comando: dejas el archivo en su carpeta, o pegas el texto en el chat, y se lo pides. Las carpetas se crean en la primera configuración de `/postulaciones`.
+
+| Lo que tienes | Dónde va | Qué le pides |
+|---|---|---|
+| **Capturas o PDF de ofertas** (de LinkedIn, Instagram, WhatsApp, un portal...) | `datos/postulaciones/entrada/ofertas/`, en png, jpg o pdf. Una captura puede tener varias ofertas | "Evalúa las ofertas nuevas" |
+| **Enlaces o texto de ofertas** | Pégalos en el chat | "Evalúa esta oferta: ..." |
+| **Una lista de correos de empresas,** para postulaciones espontáneas | `datos/postulaciones/entrada/empresas/`, en Excel, CSV, texto o captura. También puedes pegarla en el chat | "Armemos un lote con la lista de empresas" |
+| **Nada todavía** | No hace falta cargar nada | "Busca ofertas de la última semana": revisa LinkedIn Empleos y portales según tu perfil de búsqueda |
+
+**Para la lista de empresas** sirve cualquier formato. Lo ideal es una fila por empresa con el nombre, el correo y, si los tienes, el sitio web, el rubro y el país, pero alcanza con una dirección por línea.
+
+**Qué pasa con las ofertas.** El agente evalúa cada una (puntaje, tabla de evidencia contra tu CV, salario y legitimidad) y te recomienda postular o no. Las que apruebas quedan en el Excel con un ID (`P-0001`, `P-0002`...). Las capturas pasan a `entrada/ofertas/procesadas/` con el ID delante del nombre, para que no se procesen dos veces. Si la oferta pide postular por un portal o un formulario, te da el enlace y el CV para portales.
+
+**Qué pasa con la lista.** El agente arma una tabla y separa las direcciones buenas (RR. HH., talento, empleos, careers, jobs) de las dudosas (info@, ventas@, direcciones personales), y te pregunta qué hacer con estas. Después descarta las empresas que ya contactaste o bloqueaste, prioriza según los rubros de tu perfil de búsqueda y te propone un lote que no supera tu límite diario. El archivo queda en la carpeta: puedes seguir usándolo en días siguientes, y el agente omite las direcciones que ya registró.
+
+Al empezar cada sesión, el agente te avisa si hay capturas nuevas o listas en esas carpetas.
 
 ## LinkedIn con Claude en Chrome
 

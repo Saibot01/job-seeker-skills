@@ -81,19 +81,39 @@ Then open Claude Code in the folder where you want to keep your job search. The 
 2. **Type `/cv-linkedin`** and say you want to work in English. The agent reads everything, shows you a diagnosis and asks questions in short rounds. You approve each step before moving on: the facts, the CV content, the design, the PDF for people, the ATS PDF and the LinkedIn changes. You can stop at any time; next time it resumes from `datos/perfil/datos-y-decisiones.md`.
 3. **Type `/postulaciones`.** The first time, it walks you through setup: sender name and signature, which CV to attach in each language, your salary expectation, what you are looking for, what must never be said, and your introduction texts. You approve each part.
 4. **Set up Gmail** if you want emails to land in your Drafts with the CV attached ([how](#gmail-setup)). Before the first real send, the agent sends a test to your own inbox.
+5. **Load whatever you have to apply to:** job posting screenshots, links, or a list of company emails ([where and how](#loading-job-postings-and-company-lists)). If you have nothing yet, ask it to search for postings.
 
 ### Day to day
 
 Open Claude Code in your folder and type `/postulaciones`. The agent checks Gmail and tells you what's new: replies, interviews to prepare, overdue follow-ups, unsent drafts and how many sends you have left today. Then you can ask things like:
 
-- "I left 3 job posting screenshots in `entrada/ofertas`, evaluate them."
+- "I left 3 job posting screenshots, evaluate them."
 - "Search for postings from the last week."
-- "Here is a list of software companies' HR emails, let's put together a batch."
+- "I left a list of software companies' HR emails, let's put together a batch."
 - "Acme replied, which stage should I set?"
 - "I have a technical interview with P-0012 on Thursday, help me prepare."
 - "How much is 3,500 gross in net terms?"
 
 To see the metrics without opening Claude Code, double-click `actualizar-dashboard.bat` (Windows) or run `sh actualizar-dashboard.sh` (macOS and Linux).
+
+## Loading job postings and company lists
+
+There are four ways to give the applications agent work. No commands needed: drop the file in its folder, or paste the text in the chat, and ask. The folders are created during the first `/postulaciones` setup.
+
+| What you have | Where it goes | What to ask |
+|---|---|---|
+| **Screenshots or PDFs of job postings** (from LinkedIn, Instagram, WhatsApp, a job board...) | `datos/postulaciones/entrada/ofertas/`, as png, jpg or pdf. One screenshot can hold several postings | "Evaluate the new postings" |
+| **Links or text of job postings** | Paste them in the chat | "Evaluate this posting: ..." |
+| **A list of company emails,** for unsolicited applications | `datos/postulaciones/entrada/empresas/`, as Excel, CSV, text or a screenshot. You can also paste it in the chat | "Let's put together a batch from the company list" |
+| **Nothing yet** | Nothing to load | "Search for postings from the last week": it checks LinkedIn Jobs and job boards using your search profile |
+
+**For the company list** any format works. Ideally one row per company with the name, the email and, if you have them, the website, industry and country, but one address per line is enough.
+
+**What happens to postings.** The agent evaluates each one (score, evidence table against your CV, salary and legitimacy) and recommends whether to apply. The ones you approve go into the Excel tracker with an ID (`P-0001`, `P-0002`...). Screenshots move to `entrada/ofertas/procesadas/` with the ID in front of the name, so they are never processed twice. If a posting asks you to apply through a job board or a form, it gives you the link and the ATS version of your CV.
+
+**What happens to the list.** The agent builds a table and separates good addresses (HR, talent, jobs, careers) from doubtful ones (info@, sales@, personal addresses), and asks you what to do with those. Then it drops companies you already contacted or blocked, prioritizes by the industries in your search profile and proposes a batch that stays within your daily limit. The file stays in the folder: you can keep using it on later days, and the agent skips the addresses it already registered.
+
+At the start of each session, the agent tells you about new screenshots and lists in those folders.
 
 ## LinkedIn with Claude in Chrome
 

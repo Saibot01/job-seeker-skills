@@ -113,6 +113,7 @@ Se hace una sola vez. Avanza en rondas cortas de hasta 5 preguntas, con tu recom
 5. **Textos.** Redacta `plantillas/presentacion.md` (presentación corta y de 4 a 8 bloques de evidencia, en cada idioma) y completa en `plantillas/correos.md` la frase fija de presentación de las plantillas A y B. Solo con hechos del CV. Borra los ejemplos ficticios. Es el punto de control P1.
 6. **Gmail.** Explica las opciones: con la contraseña de aplicación (sección "Configurar Gmail" del README), el script crea borradores con el CV adjunto o envía; sin ella, preparas los correos igual y la persona los manda a mano. Si la configura, haz el punto de control P2.
 7. **Historias.** Si la persona quiere, arma un borrador de `entrevistas/banco-de-historias.md` con 5 a 10 historias STAR del CV (P6). Puede quedar para cuando llegue la primera entrevista.
+8. **Cómo cargar trabajo.** Al cerrar, explícale las cuatro formas de darte trabajo: capturas o PDF de ofertas en `datos/postulaciones/entrada/ofertas/` (flujo A); enlaces o texto de ofertas pegados en el chat (flujo A); listas de correos de empresas en `datos/postulaciones/entrada/empresas/`, en cualquier formato, o pegadas en el chat (flujo B); y búsquedas de ofertas en la web (flujo G). Pregúntale si ya tiene capturas o una lista para empezar.
 
 ## Puntos de control
 
@@ -129,7 +130,7 @@ El script registra en la hoja `Historial` del Excel cada envío y cambio. Anota 
 
 ## Flujo A: ofertas desde capturas o enlaces
 
-1. Abre cada archivo de `entrada/ofertas/` (no los de `procesadas/`) o cada enlace que te pase la persona. Una captura puede tener más de una oferta.
+1. Abre cada archivo de `entrada/ofertas/` (no los de `procesadas/`), o cada enlace o texto de oferta que la persona pegue en el chat. Una captura puede tener más de una oferta. Si pega una imagen en el chat en lugar de guardarla, pídele que la deje también en `entrada/ofertas/`, para que quede la captura junto a la postulación.
 2. Extrae: empresa, puesto, correo de contacto, cómo postular (correo, portal o formulario), enlace, país y modalidad, idioma de la oferta, nivel y años pedidos, requisitos, deseables, fecha de publicación o cierre y asunto o código pedido. Si algo no se lee, escribe "no se lee". Nunca adivines una dirección de correo.
 3. Evalúa cada oferta con el formato de `plantillas/evaluacion.md`:
    - **Tabla de evidencia**, en dos pasadas. Primero, solo con la oferta: requisito, importancia (excluyente, central o deseable) y la cita textual. Después, con el CV aprobado: si la persona lo cumple (Sí, En parte o No) y la línea del CV que lo respalda o lo que falta. La importancia no se cambia en la segunda pasada. Máximo 10 filas.
@@ -142,7 +143,7 @@ El script registra en la hoja `Historial` del Excel cada envío y cambio. Anota 
 
 ## Flujo B: listas de empresas
 
-1. Lee los archivos de `entrada/empresas/` y arma una tabla: empresa, correo, sitio, país, rubro y notas.
+1. Lee los archivos de `entrada/empresas/` (Excel, CSV, texto o capturas, en cualquier forma: una fila por empresa o solo una dirección por línea). Si la persona pega la lista en el chat, guárdala primero como `entrada/empresas/AAAA-MM-DD-lista.txt`, para que quede registro. Arma una tabla: empresa, correo, sitio, país, rubro y notas. Si falta el nombre de la empresa, sácalo del dominio y márcalo como deducido.
 2. Clasifica las direcciones. Buenas: RR. HH., talento, empleos, careers, jobs. Dudosas: info@, contacto@, ventas@, soporte@ y direcciones personales de empleados. Pregunta qué hacer con las dudosas antes de registrarlas. Descarta las que no son direcciones válidas.
 3. Ejecuta `verificar` con las direcciones o deja que `alta` las filtre. Resume: nuevas, duplicadas, bloqueadas y dudosas.
 4. Prioriza según los rubros de `perfil-busqueda.md`, sección 1. Propón un lote que no supere lo que queda del límite diario.

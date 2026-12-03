@@ -59,8 +59,10 @@ Dos cosas que conviene saber:
 
 Cuando terminen todas las sesiones, pásale al agente:
 
-- la exportación de tu perfil (en tu perfil: **Más → Guardar como PDF**), que solo trae el perfil principal,
-- y una captura de página completa de cada perfil en otro idioma.
+- la exportación de tu perfil (en tu perfil: **Más → Guardar como PDF**),
+- y una captura de página completa del perfil principal y de cada perfil en otro idioma. La exportación solo trae el perfil principal y deja afuera parte de lo que se cambia (foto y banner, Destacados, "Open to work", la lista completa de aptitudes).
+
+Para la captura, la extensión **GoFullPage** guarda la página entera con un clic, en PNG o PDF. Sin instalar nada: en Edge, Ctrl+Shift+S → "Capturar página completa"; en Chrome, F12 → Ctrl+Shift+P → "Capture full size screenshot". Antes de capturar, abre cada "ver más" (la captura solo muestra lo que está desplegado) y captura aparte la página "Mostrar todas las aptitudes".
 
 El agente compara todo con los textos aprobados y con tu CV, y te dice si algo no coincide (punto de control L5).
 

@@ -68,7 +68,8 @@ En los textos finales evita los clichés ("apasionado", "proactivo", "orientado 
 Están en `datos/fuentes/`. Léelas completas antes de la primera pregunta. Pueden ser:
 
 - El CV actual (PDF, DOCX o texto).
-- La exportación del perfil de LinkedIn (en el perfil: "Más" → "Guardar como PDF") y, si hay, una captura completa del perfil: muestra datos que la exportación no trae (modalidad, aptitudes, estadísticas, "Open to work").
+- La exportación del perfil de LinkedIn (en el perfil: "Más" → "Guardar como PDF").
+- Una captura de página completa del perfil. Muestra lo que la exportación deja afuera, como foto y banner, Destacados, estadísticas, "Open to work", la lista de aptitudes y los perfiles en otros idiomas: la exportación solo trae el perfil principal. Si no la hay, recomiéndale a la persona cómo hacerla (ver "Captura del perfil").
 - Certificados, cartas de recomendación, descripciones de puestos anteriores.
 - Ofertas de referencia que le interesan.
 - Su foto, si quiere un CV con foto.
@@ -76,6 +77,14 @@ Están en `datos/fuentes/`. Léelas completas antes de la primera pregunta. Pued
 Si la carpeta está vacía, pide a la persona que deje ahí lo que tenga o que pegue el texto en el chat. Si no tiene CV, empieza por la entrevista de la Fase 1.
 
 Si un PDF tiene texto, extráelo con `cv_pdf.py texto` además de leerlo: así ves cómo lo lee un ATS. Si una captura está truncada (por ejemplo, solo se ven 2 de 20 aptitudes), pide la lista completa.
+
+### Captura del perfil
+
+Recomienda a la persona:
+
+- **Herramienta:** la extensión GoFullPage, que captura la página entera con un clic y la guarda en PNG o PDF. Sin instalar nada: en Edge, Ctrl+Shift+S → "Capturar página completa"; en Chrome, herramientas de desarrollador (F12) → Ctrl+Shift+P → "Capture full size screenshot".
+- **Antes de capturar,** abrir cada "ver más" del Acerca de y de las experiencias: la captura solo muestra lo que está desplegado.
+- **Capturar aparte** la página de todas las aptitudes ("Mostrar todas las aptitudes") y, si tiene perfiles en otros idiomas, la vista de cada uno.
 
 ## Diagnóstico inicial
 
@@ -222,7 +231,7 @@ Claude en Chrome es la extensión de Claude para el navegador: trabaja en la pes
 4. Si algo quedó pendiente o la sesión se cortó, genera el documento de la sesión siguiente desde el primer cambio sin terminar, y avisa qué revisar para no duplicar (por ejemplo, certificaciones cargadas a medias).
 5. Lo que la extensión no pudo hacer pasa a tareas manuales de la persona.
 
-**Verificación final.** Pide a la persona la exportación del perfil ("Más" → "Guardar como PDF") y una captura de página completa de cada perfil en otro idioma: la exportación solo trae el perfil principal. Compara con los textos aprobados y con el CV, y anota lo que no coincida.
+**Verificación final.** Pide a la persona la exportación del perfil ("Más" → "Guardar como PDF") y una captura de página completa del perfil principal y de cada perfil en otro idioma, hecha como dice "Captura del perfil": la exportación solo trae el perfil principal y deja afuera parte de lo que se cambió. Compara con los textos aprobados y con el CV, y anota lo que no coincida.
 
 **Cambios posteriores.** LinkedIn no copia los cambios del perfil principal a los perfiles en otros idiomas: cada cambio posterior (por ejemplo, el título que pasa de "en trámite" a obtenido) se aplica en todos los perfiles, como un cambio `L-xx` por idioma.
 

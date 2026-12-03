@@ -65,6 +65,7 @@ Después, abre Claude Code en la carpeta donde quieras guardar tu búsqueda. Las
 ## Primeros pasos
 
 1. **Deja tus archivos en `datos/fuentes/`:** tu CV actual (PDF o Word), el PDF de tu perfil de LinkedIn (en tu perfil: **Más → Guardar como PDF**), certificados y, si quieres, 3 a 5 ofertas que te interesen.
+   - Suma una **captura de página completa** de tu perfil: la exportación de LinkedIn deja afuera parte de lo que se ve (Destacados, "Open to work", estadísticas, la lista completa de aptitudes). La extensión [GoFullPage](https://chromewebstore.google.com/search/GoFullPage) la hace con un clic; sin instalar nada, en Edge usa Ctrl+Shift+S → "Capturar página completa". Antes, abre cada "ver más" y captura aparte la página "Mostrar todas las aptitudes".
 2. **Escribe `/cv-linkedin`.** El agente lee todo, te muestra un diagnóstico y te hace preguntas en rondas cortas. Aprueba cada decisión antes de seguir: base de hechos, contenido del CV, diseño, PDF para personas, PDF para ATS y cambios de LinkedIn. Puedes cortar cuando quieras: al volver, retoma desde `datos/perfil/datos-y-decisiones.md`.
 3. **Escribe `/postulaciones`.** La primera vez te guía por la configuración: tus datos de remitente y firma, qué CV adjuntar en cada idioma, tu pretensión salarial, qué buscas, qué no se puede decir y tus textos de presentación. Apruebas cada parte.
 4. **Configura Gmail** si quieres que los correos queden en Borradores con el CV adjunto ([cómo](#configurar-gmail)). Antes del primer envío real, el agente te manda una prueba a tu propia casilla.

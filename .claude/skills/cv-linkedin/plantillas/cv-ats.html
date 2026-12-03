@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+  CV para sistemas ATS: una columna, sin tablas, sin iconos, sin foto y con el contacto en el cuerpo.
+  Los títulos de sección son los estándar del idioma del CV. Todo el contenido es de ejemplo.
+  Papel: cambia "size: A4" por "letter" (Carta) o "8.5in 13in" (Oficio).
+  Generar el PDF:  python "<skill>/scripts/cv_pdf.py" pdf este-archivo.html --salida datos/perfil/cv/pdf
+  Verificar:       python "<skill>/scripts/cv_pdf.py" texto datos/perfil/cv/pdf/este-archivo.pdf
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CV Nombre Apellido</title>
+<style>
+@page { size: A4; margin: 14mm 16mm; }
+html, body { margin: 0; padding: 0; font-variant-ligatures: none; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.3; color: #111; }
+a { color: inherit; text-decoration: none; }
+h1 { font-size: 18pt; margin: 0 0 1mm; }
+h2 { font-size: 12pt; margin: 5mm 0 1.5mm; text-transform: uppercase; border-bottom: 0.3mm solid #444; break-after: avoid; }
+h3 { font-size: 10.5pt; margin: 3mm 0 0.5mm; break-after: avoid; }
+p { margin: 0 0 1mm; }
+ul { margin: 0.5mm 0 0 5mm; padding: 0; }
+li { margin-bottom: 0.6mm; break-inside: avoid; }
+.dato { margin: 0; }
+</style>
+</head>
+<body>
+<h1>Nombre Apellido</h1>
+<p class="dato">Cargo objetivo</p>
+<p class="dato">Ciudad, País</p>
+<p class="dato">Teléfono: +00 000 000 000</p>
+<p class="dato">Correo: correo@ejemplo.com</p>
+<p class="dato">LinkedIn: https://www.linkedin.com/in/tu-perfil/</p>
+
+<h2>Resumen</h2>
+<p>Tres a cinco frases con las palabras clave de las ofertas de referencia, usadas en contexto.</p>
+
+<h2>Experiencia laboral</h2>
+<h3>Cargo, Empresa Actual</h3>
+<p>Ciudad · MM/AAAA – Actualidad</p>
+<ul>
+  <li>Verbo + qué hizo + con qué herramienta + alcance o resultado medible.</li>
+  <li>Verbo + qué hizo + con qué herramienta + alcance o resultado medible.</li>
+</ul>
+<h3>Cargo, Empresa Anterior</h3>
+<p>Ciudad · MM/AAAA – MM/AAAA</p>
+<ul>
+  <li>Verbo + qué hizo + con qué herramienta + alcance o resultado medible.</li>
+</ul>
+
+<h2>Habilidades</h2>
+<p>Grupo 1: herramienta, herramienta, herramienta.</p>
+<p>Grupo 2: herramienta, herramienta.</p>
+
+<h2>Educación</h2>
+<p>Título, Institución. Estado real y fecha.</p>
+
+<h2>Certificaciones</h2>
+<p>Nombre del curso o certificación. Emisor, MM/AAAA.</p>
+
+<h2>Idiomas</h2>
+<p>Idioma: nivel real.</p>
+</body>
+</html>

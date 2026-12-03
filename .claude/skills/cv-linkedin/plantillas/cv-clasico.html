@@ -1,0 +1,126 @@
+<!doctype html>
+<!--
+  CV para personas: clásico, una columna, foto opcional.
+  Cómo adaptarlo:
+  - Papel: cambia "size: A4" en @page por "letter" (Carta) o "8.5in 13in" (Oficio).
+  - Foto: deja foto.jpg en la misma carpeta que este HTML. Sin foto, borra el <div class="foto"></div>.
+  - Color: cambia --acento.
+  - Para que entre en 1 o 2 páginas, ajusta el font-size de body (entre 9.5pt y 10.5pt) antes de recortar texto.
+  Todo el contenido es de ejemplo: se reemplaza con el .md aprobado.
+  Generar el PDF:  python "<skill>/scripts/cv_pdf.py" pdf este-archivo.html --salida datos/perfil/cv/pdf
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CV Nombre Apellido</title>
+<style>
+@page { size: A4; margin: 12mm 16mm 11mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; padding: 0; font-variant-ligatures: none; }
+a { color: inherit; text-decoration: none; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+li { padding-left: 3.4mm; text-indent: -3.4mm; margin-bottom: .55mm; break-inside: avoid; }
+li::before { content: "•"; display: inline-block; width: 3.4mm; text-indent: 0; color: var(--acento); }
+
+:root { --acento: #1f3a5f; }
+body { font-family: Calibri, Carlito, Arial, sans-serif; font-size: 10pt; line-height: 1.265; color: #22262b; }
+header { display: flex; justify-content: space-between; gap: 8mm; padding-bottom: 3mm; border-bottom: 0.5mm solid var(--acento); }
+h1 { font-family: Cambria, Caladea, Georgia, serif; font-size: 23pt; line-height: 1.1; color: var(--acento); font-weight: 700; }
+.rol { font-family: Cambria, Caladea, Georgia, serif; font-size: 12.5pt; margin-top: 1mm; color: #3c4650; }
+.contacto { margin-top: 2.2mm; font-size: 9.6pt; color: #3c4650; }
+.contacto span { display: inline-block; margin-right: 3.2mm; }
+.foto { flex: none; width: 25mm; height: 30mm; border-radius: 1mm; background: url(foto.jpg) center / cover no-repeat; }
+section { margin-top: 3.6mm; }
+section.plana { break-inside: avoid; }
+h2 { font-family: Cambria, Caladea, Georgia, serif; font-size: 11.5pt; color: var(--acento); letter-spacing: .3pt;
+     border-bottom: 0.2mm solid #b9c4cf; padding-bottom: .6mm; margin-bottom: 1.5mm; break-after: avoid; }
+.job { margin-bottom: 2.4mm; }
+.jobhead { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; break-inside: avoid; break-after: avoid; }
+.cargo { font-weight: 700; }
+.emp { margin-left: 2mm; color: var(--acento); font-weight: 700; }
+.fechas, .lugar { font-size: 9.6pt; color: #56616c; }
+.fechas { white-space: nowrap; }
+.lugar { margin-bottom: .7mm; break-after: avoid; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Nombre Apellido</h1>
+    <div class="rol">Cargo objetivo</div>
+    <div class="contacto">
+      <span>Ciudad, País</span>
+      <span>+00 000 000 000</span>
+      <span>correo@ejemplo.com</span>
+      <span><a href="https://www.linkedin.com/in/tu-perfil/">linkedin.com/in/tu-perfil</a></span>
+    </div>
+  </div>
+  <div class="foto"></div>
+</header>
+
+<section class="plana">
+  <h2>Resumen</h2>
+  <p>Tres a cinco frases: rol y años de experiencia, especialidad y herramientas principales, el logro más fuerte con su cifra y qué tipo de puesto busca.</p>
+</section>
+
+<section>
+  <h2>Experiencia laboral</h2>
+  <article class="job">
+    <div class="jobhead">
+      <div><span class="cargo">Cargo</span> <span class="emp">Empresa Actual</span></div>
+      <div class="fechas">MM/AAAA – Actualidad</div>
+    </div>
+    <div class="lugar">Ciudad, modalidad</div>
+    <ul>
+      <li>Verbo + qué hizo + con qué herramienta + alcance o resultado medible.</li>
+      <li>Verbo + qué hizo + con qué herramienta + alcance o resultado medible.</li>
+    </ul>
+  </article>
+  <article class="job">
+    <div class="jobhead">
+      <div><span class="cargo">Cargo</span> <span class="emp">Empresa Anterior</span></div>
+      <div class="fechas">MM/AAAA – MM/AAAA</div>
+    </div>
+    <div class="lugar">Ciudad, modalidad</div>
+    <ul>
+      <li>Verbo + qué hizo + con qué herramienta + alcance o resultado medible.</li>
+    </ul>
+  </article>
+</section>
+
+<section class="plana">
+  <h2>Habilidades</h2>
+  <ul>
+    <li><strong>Grupo 1:</strong> herramienta, herramienta, herramienta</li>
+    <li><strong>Grupo 2:</strong> herramienta, herramienta</li>
+  </ul>
+</section>
+
+<section class="plana">
+  <h2>Educación</h2>
+  <ul>
+    <li><strong>Título</strong>, Institución. Estado real (finalizado, en curso, en trámite) y fecha.</li>
+  </ul>
+</section>
+
+<section class="plana">
+  <h2>Certificaciones</h2>
+  <ul>
+    <li>Nombre del curso o certificación. Emisor, MM/AAAA.</li>
+  </ul>
+</section>
+
+<section class="plana">
+  <h2>Idiomas</h2>
+  <ul>
+    <li>Idioma: nivel real</li>
+  </ul>
+</section>
+
+<section class="plana">
+  <h2>Referencias</h2>
+  <p>Disponibles a solicitud.</p>
+</section>
+</body>
+</html>

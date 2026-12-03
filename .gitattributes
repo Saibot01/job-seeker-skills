@@ -1,0 +1,7 @@
+# Finales de línea iguales en Windows, macOS y Linux
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.xlsx binary

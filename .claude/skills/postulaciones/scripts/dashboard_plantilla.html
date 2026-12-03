@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de postulaciones</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7;
+  --surface: #fcfcfb;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #898781;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.10);
+  --chip: #f0efec;
+  --hover: rgba(11, 11, 11, 0.04);
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --f1: #86b6ef; --f2: #5598e7; --f3: #2a78d6; --f4: #1c5cab; --f5: #104281;
+  --good: #0ca30c; --good-ink: #006300;
+  --warning: #fab219;
+  --critical: #d03b3b;
+  --shadow: 0 6px 24px rgba(11, 11, 11, 0.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255, 255, 255, 0.10); --chip: #2c2c2a;
+    --hover: rgba(255, 255, 255, 0.05);
+    --s1: #3987e5; --s2: #d95926;
+    --f1: #184f95; --f2: #256abf; --f3: #3987e5; --f4: #6da7ec; --f5: #9ec5f4;
+    --good-ink: #0ca30c; --shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --border: rgba(255, 255, 255, 0.10); --chip: #2c2c2a;
+  --hover: rgba(255, 255, 255, 0.05);
+  --s1: #3987e5; --s2: #d95926;
+  --f1: #184f95; --f2: #256abf; --f3: #3987e5; --f4: #6da7ec; --f5: #9ec5f4;
+  --good-ink: #0ca30c; --shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--page); color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1200px; margin: 0 auto; padding: 28px 16px 48px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 20px; }
+h1 { font-size: 24px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+.sub { color: var(--ink-2); font-size: 13px; }
+h2 { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
+.card-sub { color: var(--ink-2); font-size: 12.5px; margin: 0 0 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; min-width: 0; }
+.grid { display: grid; gap: 16px; }
+.kpis { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 16px; }
+.row2 { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); margin-bottom: 16px; }
+@media (max-width: 880px) { .row2 { grid-template-columns: minmax(0, 1fr); } }
+.kpi .label { color: var(--ink-2); font-size: 13px; }
+.kpi .value { font-size: 32px; font-weight: 600; line-height: 1.15; margin: 6px 0 4px; }
+.kpi .note { color: var(--ink-2); font-size: 12.5px; }
+.empty-banner { border: 1px dashed var(--axis); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; color: var(--ink-2); background: var(--surface); }
+
+/* barras horizontales (embudo y canales) */
+.bars { display: flex; flex-direction: column; gap: 6px; }
+.bar-row { display: grid; grid-template-columns: minmax(96px, 190px) minmax(0, 1fr); align-items: center; gap: 12px;
+  padding: 5px 6px; margin: 0 -6px; border-radius: 6px; outline: none; }
+.bar-row:hover, .bar-row:focus-visible { background: var(--hover); }
+.bar-row:focus-visible { box-shadow: 0 0 0 2px var(--s1); }
+.bar-label { font-size: 13px; color: var(--ink); overflow-wrap: anywhere; }
+.bar-track { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.bar { height: 14px; border-radius: 0 4px 4px 0; flex: none; }
+.bar-value { font-size: 12.5px; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.group-title { font-size: 12px; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.04em; margin: 12px 0 2px; }
+.group-title:first-child { margin-top: 0; }
+@media (max-width: 520px) {
+  .bar-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+
+/* gráfico semanal */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink-2); margin-bottom: 10px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .hit { fill: transparent; cursor: default; outline: none; }
+.chart .hit:hover, .chart .hit:focus-visible { fill: var(--hover); }
+.chart .hit:focus-visible { stroke: var(--s1); stroke-width: 2; }
+.chart .zero { fill: var(--ink-2); font-size: 13px; }
+.axis-label { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+details { margin-top: 12px; font-size: 13px; color: var(--ink-2); }
+details summary { cursor: pointer; }
+
+/* tabla */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.filters input, .filters select {
+  font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 10px; min-height: 36px;
+}
+.filters input { flex: 1 1 220px; min-width: 0; }
+.filters input:focus, .filters select:focus { outline: 2px solid var(--s1); outline-offset: 0; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { font-weight: 600; color: var(--ink-2); font-size: 12px; white-space: nowrap; }
+th button { all: unset; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; }
+th button:focus-visible { outline: 2px solid var(--s1); border-radius: 4px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.nowrap { white-space: nowrap; }
+tbody tr:hover { background: var(--hover); }
+.muted { color: var(--ink-2); }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 999px;
+  background: var(--chip); color: var(--ink); font-size: 12px; white-space: nowrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ico { width: 12px; height: 12px; flex: none; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--muted); }
+
+/* acciones */
+.actions { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.actions li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--grid); }
+.actions li:last-child { border-bottom: 0; }
+.actions .t { font-weight: 600; font-size: 13px; }
+.actions .d { color: var(--ink-2); font-size: 12.5px; }
+.actions .ico { margin-top: 3px; }
+
+/* tooltip */
+#tip { position: fixed; z-index: 10; pointer-events: none; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 8px 10px;
+  font-size: 12.5px; line-height: 1.4; max-width: 260px; opacity: 0; transition: opacity 80ms; }
+#tip.on { opacity: 1; }
+#tip .tt { font-weight: 600; margin-bottom: 2px; }
+#tip .tr { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+footer { margin-top: 20px; color: var(--ink-2); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Postulaciones</h1>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div class="sub" id="limite"></div>
+  </header>
+
+  <div id="vacio" class="empty-banner" hidden>Todavía no hay postulaciones registradas. Cuando el agente registre la primera, aparecerá aquí.</div>
+
+  <section class="grid kpis" id="kpis" aria-label="Indicadores"></section>
+
+  <section class="grid row2">
+    <div class="card">
+      <h2>Requiere acción</h2>
+      <p class="card-sub">Lo que conviene resolver en la próxima sesión con el agente.</p>
+      <ul class="actions" id="acciones"></ul>
+    </div>
+    <div class="card">
+      <h2>Tasa de respuesta</h2>
+      <p class="card-sub">Qué parte de las postulaciones enviadas recibió respuesta.</p>
+      <div class="bars" id="canales"></div>
+    </div>
+  </section>
+
+  <section class="grid row2">
+    <div class="card">
+      <h2>Embudo</h2>
+      <p class="card-sub">Hasta dónde llegó cada postulación enviada, aunque después se haya cerrado.</p>
+      <div class="bars" id="embudo"></div>
+      <div class="group-title" style="margin-top:18px">Etapa actual</div>
+      <div class="chips" id="actual"></div>
+    </div>
+    <div class="card">
+      <h2>Envíos por semana</h2>
+      <p class="card-sub">Últimas 12 semanas. Postulaciones nuevas y seguimientos.</p>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--s1)"></i>Postulaciones</span>
+        <span><i class="sw" style="background:var(--s2)"></i>Seguimientos</span>
+      </div>
+      <div class="chart" id="semanas"></div>
+      <details>
+        <summary>Ver datos</summary>
+        <div class="table-wrap"><table id="semanas-tabla"></table></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Todas las postulaciones</h2>
+    <p class="card-sub" id="tabla-sub"></p>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Buscar empresa, puesto, correo o ID" aria-label="Buscar">
+      <select id="f-etapa" aria-label="Filtrar por etapa"></select>
+      <select id="f-tipo" aria-label="Filtrar por tipo">
+        <option value="">Todos los tipos</option><option>Oferta</option><option>Espontánea</option>
+      </select>
+    </div>
+    <div class="table-wrap"><table id="tabla"></table></div>
+  </section>
+
+  <footer>Se genera con <code>python scripts/postulaciones.py dashboard</code> a partir de <code>seguimiento/postulaciones.xlsx</code>. Los datos solo están en tu computadora.</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const D = /*__DATOS__*/null || {
+  generado: "", hoy: new Date().toISOString().slice(0, 10),
+  kpis: { correos: 0, iniciales: 0, seguimientos: 0, postulaciones: 0, ult7: 0, registradas: 0, respuestas: 0,
+          tasa: null, en_proceso: 0, ofertas: 0, aceptadas: 0, acciones: 0, usados_hoy: 0, limite: 15 },
+  embudo: [], semanas: [], canales: [], acciones: [], filas: [], etapas: []
+};
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const NF = new Intl.NumberFormat("es");
+const PF = new Intl.NumberFormat("es", { style: "percent", maximumFractionDigits: 0 });
+const num = (n) => NF.format(n ?? 0);
+const pct = (x) => (x == null ? "—" : PF.format(x));
+const fecha = (iso) => { if (!iso) return ""; const [y, m, d] = iso.split("-"); return `${d}/${m}/${y}`; };
+
+const ICON = {
+  good: '<svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="var(--good)"/><path d="M3.3 6.2l1.8 1.8 3.6-3.8" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  warning: '<svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="var(--warning)"/><path d="M6 3v3.6" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/><circle cx="6" cy="8.8" r="0.9" fill="#0b0b0b"/></svg>',
+  critical: '<svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="var(--critical)"/><path d="M4 4l4 4M8 4l-4 4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  neutral: '<i class="dot" aria-hidden="true"></i>'
+};
+const ETAPA_ESTADO = { "Oferta recibida": "good", "Aceptada": "good", "Rechazada": "critical", "Respuesta recibida": "warning" };
+const ACCION_ESTADO = { "Preparar entrevista": "warning", "Respuesta por clasificar": "warning", "Seguimiento vencido": "warning",
+  "Borrador sin enviar": "warning", "Correo rebotado": "critical" };
+const ACCION_ORDEN = ["Preparar entrevista", "Respuesta por clasificar", "Seguimiento vencido", "Correo rebotado", "Borrador sin enviar",
+  "Cerrar sin respuesta", "Correos por aprobar", "Postulaciones por enviar"];
+
+/* ---------- tooltip ---------- */
+const tip = $("#tip");
+function showTip(html, x, y) {
+  tip.innerHTML = html; tip.classList.add("on");
+  const r = tip.getBoundingClientRect();
+  let left = x + 14, top = y + 14;
+  if (left + r.width > innerWidth - 8) left = x - r.width - 14;
+  if (top + r.height > innerHeight - 8) top = y - r.height - 14;
+  tip.style.left = Math.max(8, left) + "px"; tip.style.top = Math.max(8, top) + "px";
+}
+function hideTip() { tip.classList.remove("on"); }
+function bindTip(el, html) {
+  el.addEventListener("pointermove", (e) => showTip(html, e.clientX, e.clientY));
+  el.addEventListener("pointerleave", hideTip);
+  el.addEventListener("focus", () => { const b = el.getBoundingClientRect(); showTip(html, b.left + b.width / 2, b.top + 8); });
+  el.addEventListener("blur", hideTip);
+}
+
+/* ---------- cabecera e indicadores ---------- */
+function renderHeader() {
+  const k = D.kpis;
+  $("#sub").textContent = D.generado ? `Actualizado el ${D.generado}` : "Sin datos todavía";
+  $("#limite").textContent = `Hoy: ${k.usados_hoy} de ${k.limite} envíos del límite diario · ${num(k.ult7)} postulaciones en 7 días`;
+  $("#vacio").hidden = k.registradas > 0;
+  const tiles = [
+    { label: "Correos enviados", value: num(k.correos), note: `${num(k.iniciales)} iniciales · ${num(k.seguimientos)} seguimientos` },
+    { label: "Tasa de respuesta", value: pct(k.tasa), note: `${num(k.respuestas)} de ${num(k.postulaciones)} postulaciones enviadas` },
+    { label: "En proceso", value: num(k.en_proceso), note: "entrevistas y pruebas activas" },
+    { label: "Ofertas", value: num(k.ofertas), note: `${num(k.aceptadas)} aceptadas` },
+    { label: "Requieren acción", value: num(k.acciones), note: "respuestas, seguimientos y borradores" },
+  ];
+  $("#kpis").innerHTML = tiles.map((t) =>
+    `<div class="card kpi"><div class="label">${t.label}</div><div class="value">${t.value}</div><div class="note">${t.note}</div></div>`).join("");
+}
+
+/* ---------- embudo ---------- */
+function renderEmbudo() {
+  const el = $("#embudo");
+  const base = D.embudo.length ? D.embudo[0].n : 0;
+  const max = Math.max(1, ...D.embudo.map((x) => x.n));
+  el.innerHTML = "";
+  if (!D.embudo.length) { el.innerHTML = '<p class="muted">Sin datos.</p>'; return; }
+  D.embudo.forEach((x, i) => {
+    const r = x.n / max;
+    const conv = i === 0 ? "" : ` · ${pct(base ? x.n / base : null)}`;
+    const row = document.createElement("div");
+    row.className = "bar-row"; row.tabIndex = 0;
+    row.innerHTML = `<div class="bar-label">${esc(x.etapa)}</div>
+      <div class="bar-track"><div class="bar" style="width:calc((100% - 92px) * ${r});${x.n ? "min-width:2px;" : ""}background:var(--f${i + 1})"></div>
+      <span class="bar-value">${num(x.n)}${conv}</span></div>`;
+    bindTip(row, `<div class="tt">${esc(x.etapa)}</div><div class="tr">${num(x.n)} postulaciones${i ? ` (${pct(base ? x.n / base : null)} de las enviadas)` : ""}</div>`);
+    el.appendChild(row);
+  });
+  const cuenta = {};
+  D.filas.forEach((f) => { cuenta[f.etapa] = (cuenta[f.etapa] || 0) + 1; });
+  const etapas = D.etapas.filter((e) => cuenta[e]);
+  $("#actual").innerHTML = etapas.length
+    ? etapas.map((e) => `<span class="chip">${ICON[ETAPA_ESTADO[e] || "neutral"]}${esc(e)} <b>${cuenta[e]}</b></span>`).join("")
+    : '<span class="muted">Sin postulaciones.</span>';
+}
+
+/* ---------- canales ---------- */
+function renderCanales() {
+  const el = $("#canales");
+  el.innerHTML = "";
+  if (!D.canales.length) { el.innerHTML = '<p class="muted">Aparecerá cuando haya postulaciones enviadas.</p>'; return; }
+  let grupo = null;
+  D.canales.forEach((c) => {
+    if (c.grupo !== grupo) {
+      grupo = c.grupo;
+      const g = document.createElement("div"); g.className = "group-title"; g.textContent = grupo; el.appendChild(g);
+    }
+    const t = c.enviadas ? c.respuestas / c.enviadas : 0;
+    const row = document.createElement("div");
+    row.className = "bar-row"; row.tabIndex = 0;
+    row.innerHTML = `<div class="bar-label">${esc(c.nombre)}</div>
+      <div class="bar-track"><div class="bar" style="width:calc((100% - 112px) * ${t});${c.respuestas ? "min-width:2px;" : ""}background:var(--s1)"></div>
+      <span class="bar-value">${pct(t)} · ${num(c.respuestas)} de ${num(c.enviadas)}</span></div>`;
+    bindTip(row, `<div class="tt">${esc(c.grupo)}: ${esc(c.nombre)}</div><div class="tr">${num(c.respuestas)} respuestas de ${num(c.enviadas)} enviadas</div>`);
+    el.appendChild(row);
+  });
+}
+
+/* ---------- envíos por semana ---------- */
+function niceTicks(max) {
+  const steps = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500];
+  const step = steps.find((s) => max / s <= 4) || 1000;
+  const top = Math.max(step, Math.ceil(max / step) * step);
+  const out = []; for (let v = 0; v <= top; v += step) out.push(v);
+  return out;
+}
+function topRounded(x, y, w, h, r) {
+  r = Math.min(r, w / 2, h);
+  return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
+}
+function renderSemanas() {
+  const el = $("#semanas");
+  const S = D.semanas;
+  const W = Math.max(280, el.clientWidth || 600), H = 230;
+  const m = { t: 10, r: 4, b: 26, l: 30 };
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const total = S.map((s) => s.iniciales + s.seguimientos);
+  const ticks = niceTicks(Math.max(1, ...total));
+  const top = ticks[ticks.length - 1];
+  const y = (v) => m.t + ph - (v / top) * ph;
+  const band = pw / Math.max(1, S.length);
+  const bw = Math.max(6, Math.min(28, band * 0.58));
+  const cada = band < 42 ? 2 : 1;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Envíos por semana, últimas 12 semanas">`;
+  ticks.forEach((t) => {
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="${t === 0 ? "var(--axis)" : "var(--grid)"}" stroke-width="1"/>`;
+    s += `<text class="axis-label" x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end">${t}</text>`;
+  });
+  S.forEach((w, i) => {
+    const cx = m.l + band * i + band / 2, x = cx - bw / 2;
+    const hi = (w.iniciales / top) * ph, hs = (w.seguimientos / top) * ph;
+    const base = m.t + ph;
+    if (w.iniciales) {
+      const yy = base - hi;
+      s += w.seguimientos ? `<rect x="${x}" y="${yy}" width="${bw}" height="${hi}" fill="var(--s1)"/>`
+                          : `<path d="${topRounded(x, yy, bw, hi, 4)}" fill="var(--s1)"/>`;
+    }
+    if (w.seguimientos) {
+      const gap = w.iniciales ? 2 : 0;
+      const yy = base - hi - gap - hs;
+      s += `<path d="${topRounded(x, yy, bw, Math.max(1, hs), 4)}" fill="var(--s2)"/>`;
+    }
+    if (i % cada === (S.length - 1) % cada) {
+      s += `<text class="axis-label" x="${cx}" y="${H - 8}" text-anchor="middle">${esc(w.etiqueta)}</text>`;
+    }
+    s += `<rect class="hit" data-i="${i}" tabindex="0" x="${m.l + band * i}" y="${m.t}" width="${band}" height="${ph}" rx="4" aria-label="Semana del ${esc(w.rango)}: ${w.iniciales} postulaciones y ${w.seguimientos} seguimientos"/>`;
+  });
+  if (!total.some((v) => v > 0)) {
+    s += `<text class="zero" x="${m.l + pw / 2}" y="${m.t + ph / 2}" text-anchor="middle">Sin envíos en las últimas 12 semanas</text>`;
+  }
+  s += "</svg>";
+  el.innerHTML = s;
+  el.querySelectorAll(".hit").forEach((h) => {
+    const w = S[+h.dataset.i];
+    bindTip(h, `<div class="tt">Semana del ${esc(w.rango)}</div>
+      <div class="tr"><i class="sw" style="background:var(--s1)"></i>Postulaciones: ${num(w.iniciales)}</div>
+      <div class="tr"><i class="sw" style="background:var(--s2)"></i>Seguimientos: ${num(w.seguimientos)}</div>`);
+  });
+  $("#semanas-tabla").innerHTML = `<thead><tr><th>Semana</th><th class="num">Postulaciones</th><th class="num">Seguimientos</th></tr></thead><tbody>` +
+    S.map((w) => `<tr><td>${esc(w.rango)}</td><td class="num">${w.iniciales}</td><td class="num">${w.seguimientos}</td></tr>`).join("") + "</tbody>";
+}
+
+/* ---------- acciones ---------- */
+function renderAcciones() {
+  const el = $("#acciones");
+  const items = [...D.acciones].sort((a, b) => ACCION_ORDEN.indexOf(a.tipo) - ACCION_ORDEN.indexOf(b.tipo));
+  if (!items.length) { el.innerHTML = '<li><span></span><span class="muted">Nada pendiente por ahora.</span></li>'; return; }
+  const MAX = 8;
+  el.innerHTML = items.slice(0, MAX).map((a) => {
+    const est = ACCION_ESTADO[a.tipo] || "neutral";
+    const quien = [a.id, a.empresa].filter(Boolean).map(esc).join(" · ");
+    return `<li>${ICON[est]}<div><div class="t">${esc(a.tipo)}${quien ? ` <span class="muted" style="font-weight:400">${quien}</span>` : ""}</div>
+      <div class="d">${esc(a.detalle)}</div></div></li>`;
+  }).join("") + (items.length > MAX ? `<li><span></span><span class="muted">y ${items.length - MAX} más. Ejecuta el comando estado para verlas todas.</span></li>` : "");
+}
+
+/* ---------- tabla ---------- */
+const COLS = [
+  { k: "id", t: "ID" }, { k: "empresa", t: "Empresa" }, { k: "puesto", t: "Puesto" }, { k: "tipo", t: "Tipo" },
+  { k: "idioma", t: "Idioma" }, { k: "puntaje", t: "Puntaje", num: true },
+  { k: "enviado", t: "Enviado" }, { k: "dias", t: "Días", num: true },
+  { k: "etapa", t: "Etapa" }, { k: "proximo", t: "Próx. seguimiento" },
+];
+let orden = { k: "enviado", dir: -1 };
+function renderFiltros() {
+  const cuenta = {};
+  D.filas.forEach((f) => { cuenta[f.etapa] = (cuenta[f.etapa] || 0) + 1; });
+  $("#f-etapa").innerHTML = `<option value="">Todas las etapas (${D.filas.length})</option>` +
+    D.etapas.filter((e) => cuenta[e]).map((e) => `<option value="${esc(e)}">${esc(e)} (${cuenta[e]})</option>`).join("");
+}
+function chipEtapa(e) {
+  const est = ETAPA_ESTADO[e] || "neutral";
+  return `<span class="chip">${ICON[est]}${esc(e)}</span>`;
+}
+function renderTabla() {
+  const q = $("#q").value.trim().toLowerCase();
+  const fe = $("#f-etapa").value, ft = $("#f-tipo").value;
+  let rows = D.filas.filter((f) =>
+    (!fe || f.etapa === fe) && (!ft || f.tipo === ft) &&
+    (!q || [f.id, f.empresa, f.puesto, f.correo].join(" ").toLowerCase().includes(q)));
+  rows.sort((a, b) => {
+    const x = a[orden.k] ?? "", y = b[orden.k] ?? "";
+    if (x === y) return 0;
+    if (x === "") return 1; if (y === "") return -1;
+    return (x > y ? 1 : -1) * orden.dir;
+  });
+  $("#tabla-sub").textContent = `${rows.length} de ${D.filas.length} postulaciones. Toca un encabezado para ordenar.`;
+  const head = "<thead><tr>" + COLS.map((c) => {
+    const flecha = orden.k === c.k ? (orden.dir > 0 ? "↑" : "↓") : "";
+    const aria = orden.k === c.k ? (orden.dir > 0 ? "ascending" : "descending") : "none";
+    return `<th class="${c.num ? "num" : ""}" aria-sort="${aria}"><button data-k="${c.k}">${c.t}<span aria-hidden="true">${flecha}</span></button></th>`;
+  }).join("") + "</tr></thead>";
+  const body = rows.length ? rows.map((f) => {
+    const vencido = f.proximo && f.proximo <= D.hoy && f.respuesta !== "Sí";
+    return `<tr>
+      <td class="nowrap">${esc(f.id)}</td>
+      <td>${esc(f.empresa)}</td>
+      <td>${f.puesto ? esc(f.puesto) : '<span class="muted">—</span>'}</td>
+      <td class="muted">${esc(f.tipo)}</td>
+      <td class="muted">${esc(f.idioma)}</td>
+      <td class="num">${f.puntaje != null ? f.puntaje.toFixed(1) : '<span class="muted">—</span>'}</td>
+      <td class="nowrap">${f.enviado ? fecha(f.enviado) : '<span class="muted">sin enviar</span>'}</td>
+      <td class="num">${f.dias ?? ""}</td>
+      <td>${chipEtapa(f.etapa)}</td>
+      <td class="nowrap">${f.proximo ? (vencido ? `<span class="chip">${ICON.warning}${fecha(f.proximo)}, vencido</span>` : fecha(f.proximo)) : ""}</td>
+    </tr>`;
+  }).join("") : `<tr><td colspan="${COLS.length}" class="muted">${D.filas.length ? "Ninguna postulación coincide con el filtro." : "Sin postulaciones registradas todavía."}</td></tr>`;
+  $("#tabla").innerHTML = head + "<tbody>" + body + "</tbody>";
+  $("#tabla").querySelectorAll("th button").forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.k;
+    orden = orden.k === k ? { k, dir: -orden.dir } : { k, dir: k === "enviado" || k === "dias" ? -1 : 1 };
+    renderTabla();
+  }));
+}
+
+renderHeader(); renderEmbudo(); renderCanales(); renderAcciones(); renderFiltros(); renderTabla();
+renderSemanas();
+["#q", "#f-etapa", "#f-tipo"].forEach((s) => $(s).addEventListener("input", renderTabla));
+let rz; new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(renderSemanas, 80); }).observe($("#semanas"));
+</script>
+</body>
+</html>

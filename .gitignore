@@ -1,0 +1,22 @@
+# Todo lo personal vive en datos/ y nunca se sube.
+# Solo se versionan la guía de la carpeta y la carpeta fuentes/ vacía.
+datos/*
+!datos/LEEME.md
+!datos/fuentes/
+datos/fuentes/*
+!datos/fuentes/.gitkeep
+
+# Credenciales, por si alguna queda fuera de datos/
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Archivos temporales de Office y del sistema
+~$*
+.DS_Store
+Thumbs.db
+
+# Configuración local de Claude Code
+.claude/settings.local.json

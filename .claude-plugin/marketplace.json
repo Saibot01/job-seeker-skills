@@ -1,0 +1,19 @@
+{
+  "name": "job-seeker-skills",
+  "owner": {
+    "name": "Saibot01"
+  },
+  "metadata": {
+    "description": "Skills de Claude Code para buscar trabajo: CV y LinkedIn, y postulaciones por correo.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "job-seeker",
+      "source": "./",
+      "description": "CV y LinkedIn verificados, y postulaciones por correo con evaluación de ofertas, Gmail, seguimiento en Excel, preparación de entrevistas y dashboard.",
+      "version": "1.0.0",
+      "category": "productivity"
+    }
+  ]
+}

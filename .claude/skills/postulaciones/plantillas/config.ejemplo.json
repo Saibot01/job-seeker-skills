@@ -1,0 +1,47 @@
+{
+  "_leeme": "Cada campo se explica en el README del repositorio, sección 'config.json'. Las rutas son relativas a la carpeta datos/postulaciones.",
+  "remitente_nombre": "Nombre Apellido",
+  "remitente_correo": "tu.correo@gmail.com",
+  "modo_envio": "borrador",
+  "limite_diario": 15,
+  "pausa_entre_envios_seg": [25, 60],
+  "dias_habiles_para_seguimiento": 7,
+  "max_seguimientos": 1,
+  "dias_habiles_para_cerrar": 15,
+  "dias_bloqueo_dominio": 60,
+  "idiomas": ["ES", "EN", "PT"],
+  "cv": {
+    "ES": {
+      "archivo": "../perfil/cv/correo/CV-Nombre-Apellido-ES.pdf",
+      "nombre_adjunto": "CV-Nombre-Apellido-ES.pdf"
+    },
+    "EN": {
+      "archivo": "../perfil/cv/correo/CV-Nombre-Apellido-EN.pdf",
+      "nombre_adjunto": "CV-Nombre-Apellido-EN.pdf"
+    },
+    "PT": {
+      "archivo": "../perfil/cv/correo/CV-Nombre-Apellido-PT.pdf",
+      "nombre_adjunto": "CV-Nombre-Apellido-PT.pdf"
+    }
+  },
+  "firma": {
+    "ES": "Nombre Apellido\nCargo\n+00 000 000 000\nhttps://www.linkedin.com/in/tu-perfil/",
+    "EN": "Nombre Apellido\nJob title\n+00 000 000 000\nhttps://www.linkedin.com/in/tu-perfil/",
+    "PT": "Nombre Apellido\nCargo\n+00 000 000 000\nhttps://www.linkedin.com/in/tu-perfil/"
+  },
+  "pretension": {
+    "moneda": "USD",
+    "periodo": "mes",
+    "neta": null,
+    "minima_neta": null
+  },
+  "descuento_bruto_a_neto": 0.0,
+  "separador_miles": ".",
+  "terminos_prohibidos": [],
+  "rutas_prohibidas": ["_anteriores", "_backup"],
+  "dominios_publicos": [
+    "gmail.com", "googlemail.com", "hotmail.com", "hotmail.es", "outlook.com", "outlook.es",
+    "live.com", "msn.com", "yahoo.com", "yahoo.es", "icloud.com", "me.com", "proton.me",
+    "protonmail.com", "aol.com", "gmx.com", "zoho.com", "yandex.com"
+  ]
+}

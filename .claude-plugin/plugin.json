@@ -1,0 +1,12 @@
+{
+  "name": "job-seeker",
+  "version": "1.0.0",
+  "description": "Dos skills para buscar trabajo con Claude Code: CV y LinkedIn verificados, y postulaciones por correo con evaluación de ofertas, Gmail, seguimiento en Excel, preparación de entrevistas y dashboard.",
+  "author": {
+    "name": "Saibot01"
+  },
+  "repository": "https://github.com/Saibot01/job-seeker-skills",
+  "license": "MIT",
+  "keywords": ["job-search", "cv", "resume", "linkedin", "ats", "gmail", "postulaciones", "empleo"],
+  "skills": "./.claude/skills/"
+}

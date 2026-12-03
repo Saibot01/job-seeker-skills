@@ -82,7 +82,7 @@ Si un PDF tiene texto, extráelo con `cv_pdf.py texto` además de leerlo: así v
 
 Recomienda a la persona:
 
-- **Herramienta:** la extensión GoFullPage, que captura la página entera con un clic y la guarda en PNG o PDF. Sin instalar nada: en Edge, Ctrl+Shift+S → "Capturar página completa"; en Chrome, herramientas de desarrollador (F12) → Ctrl+Shift+P → "Capture full size screenshot".
+- **Herramienta:** cualquiera que capture la página entera sirve; usa la que la persona prefiera. Como sugerencia, la extensión GoFullPage lo hace con un clic y guarda en PNG o PDF. Sin instalar nada: en Edge, Ctrl+Shift+S → "Capturar página completa"; en Chrome, herramientas de desarrollador (F12) → Ctrl+Shift+P → "Capture full size screenshot".
 - **Antes de capturar,** abrir cada "ver más" del Acerca de y de las experiencias: la captura solo muestra lo que está desplegado.
 - **Capturar aparte** la página de todas las aptitudes ("Mostrar todas las aptitudes") y, si tiene perfiles en otros idiomas, la vista de cada uno.
 
